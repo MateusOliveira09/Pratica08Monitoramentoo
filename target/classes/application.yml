@@ -1,0 +1,21 @@
+# Configurações do Spring Boot para o serviço de pedidos
+
+# Gerenciamento de endpoints do Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expõe os endpoints de saúde, métricas e Prometheus
+        include: health, prometheus, metrics
+  metrics:
+    tags:
+      # Adiciona uma tag padrão a todas as métricas para identificar a aplicação
+      application: pedido-service
+
+# Configuração de logging
+logging:
+  level:
+    # Nível de log padrão para a aplicação
+    root: INFO
+    # Nível de log específico para o framework web do Spring, útil para depuração
+    org.springframework.web: DEBUG
